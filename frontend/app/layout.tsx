@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Suspense } from "react";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -7,14 +7,18 @@ import { FilterProvider } from "@/hooks/useFilters";
 import { RightSidebarProvider } from "@/hooks/useRightSidebar";
 import { AppShell } from '@/components/AppShell'
 
-const geistSans = Geist({
+// Fonts are bundled rather than fetched with next/font/google: Google sometimes
+// returns URLs that Turbopack cannot parse, which fails the build.
+const geistSans = localFont({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  src: "./fonts/geist-100-900-normal.woff2",
+  weight: "100 900",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  src: "./fonts/geist-mono-100-900-normal.woff2",
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {

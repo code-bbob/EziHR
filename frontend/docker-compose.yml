@@ -1,0 +1,27 @@
+# Explicit project name: EasyHajir's compose file also lives in a folder called
+# "frontend", and sharing the default name would mix the two projects up.
+name: ezihr-frontend
+
+services:
+  ezihr-frontend:
+    container_name: ezihr-frontend
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_API_URL: https://ezihajir.dgtech.com.np
+        NEXT_PUBLIC_API_BASE: /api
+    restart: unless-stopped
+    environment:
+      VIRTUAL_HOST: ezihajir.com,www.ezihajir.com
+      VIRTUAL_PORT: 3000
+      LETSENCRYPT_HOST: ezihajir.com,www.ezihajir.com
+      LETSENCRYPT_EMAIL: bibhab.dev@gmail.com
+    # Not published on the host: nginx-proxy reaches it over web_gateway
+    expose:
+      - "3000"
+    networks:
+      - web_gateway
+
+networks:
+  web_gateway:
+    external: true
